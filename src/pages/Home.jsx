@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabase, CREW_SELECT, MEETUP_SELECT, PROFILE_COLS, countOf } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { CrewCard, MeetupCard } from '../components/Cards'
+import Slider from '../components/Slider'
 import { Avatar, Empty, Loading, SectionTitle } from '../components/ui'
 import { IconActivity, IconBolt } from '../components/Icons'
 import { fmtDuration, fmtKm, paceRange } from '../lib/format'
@@ -106,9 +107,9 @@ export default function Home() {
       <SectionTitle title="추천 러닝크루" sub={profile ? '나의 지역·성향과 잘 맞는 크루' : '지금 인기 있는 크루'}
         action={<Link to="/explore?tab=crew" className="more">전체보기</Link>} />
       {!crews ? <Loading /> : (
-        <div className="h-scroll">
+        <Slider label="추천 러닝크루">
           {recommendedCrews.map((c) => <CrewCard key={c.id} c={c} horizontal />)}
-        </div>
+        </Slider>
       )}
 
       <SectionTitle title="⚡ 인기 번개 러닝" sub="참여자가 많은 PACE NOW" action={<Link to="/now" className="more">더보기</Link>} />
