@@ -1,0 +1,10 @@
+{
+  "name": "PACE 러닝 커뮤니티",
+  "short_name": "PACE",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7FC",
+  "theme_color": "#5B8DEF",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
